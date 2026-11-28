@@ -97,6 +97,26 @@ Training setup:
 
 ---
 
+## Results (from the recorded notebook outputs)
+
+Numbers below are printed in `train_mar_bert_model.ipynb` (2,022 training reviews, 500 validation reviews, 10 epochs, MARBERTv2, one run).
+
+| Epoch | Validation macro F1 |
+|---|---|
+| 1 | 0.608 |
+| 2 | 0.727 |
+| 5 | 0.730 |
+| 8 (best, saved) | **0.759** |
+| 10 | 0.758 |
+
+Per-aspect micro F1 over positive/negative/neutral, on the validation reviews where the aspect is present in the gold labels (support in brackets): service 0.93 (253), delivery 0.88 (48), app experience 0.86 (120), food 0.85 (102), ambiance 0.83 (100), general 0.82 (74), price 0.81 (80), cleanliness 0.79 (51).
+
+How to read these numbers honestly:
+- The metric scores sentiment on aspects that are really present. It is not a full aspect-detection plus sentiment score, and false aspects are not penalised.
+- The best epoch was picked on this same validation set, so the figure is optimistic. There were no labels for a separate test set.
+- Neutral is the weak class: it has very few validation examples (0 to 12 per aspect), and several aspects score 0.00 on neutral.
+- The competition placement above (30th of 150) comes from the organizers' hidden test, not from these numbers.
+
 ## Competition context
 
 * Built by a **team of three** for the **DeepX AI Competition 2025** (Nile University).
